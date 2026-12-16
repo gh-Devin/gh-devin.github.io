@@ -1,0 +1,48 @@
+name: Sync repositories
+
+on:
+  schedule:
+    # 每天 UTC 03:17 同步一次（避开整点，减少 Actions 排队高峰）
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/js/data.js'
+      - 'scripts/fetch-repos.mjs'
+      - '.github/workflows/sync-repos.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-repos
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch repositories from GitHub API
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ vars.GITHUB_USER || 'gh-Devin' }}
+        run: node scripts/fetch-repos.mjs
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- assets/data/repos.json; then
+            echo "No changes to repos.json — nothing to commit."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/repos.json
+          git commit -m "chore: sync repos from GitHub API [skip ci]"
+          git push

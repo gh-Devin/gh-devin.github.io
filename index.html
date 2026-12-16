@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta.title">个人主页</title>
+<meta name="description" content="" data-i18n-attr="content:meta.description">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="" data-i18n-attr="content:meta.title">
+<meta property="og:description" content="" data-i18n-attr="content:meta.description">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg?v=d448c648" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=1301439d">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
+
+<!-- ========== 顶栏 ========== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text" data-i18n="brand.name">Devin Geng</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#about" data-i18n="nav.about">关于</a>
+      <a href="#community" data-i18n="nav.community">社区</a>
+      <a href="#incubation" data-i18n="nav.incubation">孵化</a>
+      <a href="#works" data-i18n="nav.works">著作</a>
+      <a href="#honors" data-i18n="nav.honors">荣誉</a>
+      <a href="#contact" data-i18n="nav.contact">联系</a>
+    </nav>
+
+    <div class="header-tools">
+      <button class="icon-btn" id="searchBtn" aria-label="Open command palette" data-i18n-attr="aria-label:a11y.search">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+        <span class="lang-opt" data-lang="zh">中</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="en">EN</span>
+      </button>
+
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" data-i18n-attr="aria-label:a11y.theme">
+        <svg class="icon-sun" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v1.6M8 13.4V15M15 8h-1.6M2.6 8H1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1M12.9 12.9l-1.1-1.1M4.2 4.2L3.1 3.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 016.4 2.5 5.8 5.8 0 1013.5 9.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Menu" data-i18n-attr="aria-label:a11y.menu" aria-expanded="false">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ========== Hero ========== -->
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-status reveal" id="heroStatus">
+      <span class="hero-status-item hero-status-live">
+        <span class="hero-status-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.statusLive">开放协作中</span>
+      </span>
+      <span class="hero-status-sep" aria-hidden="true"></span>
+      <span class="hero-status-item" id="heroStatusTime"></span>
+      <span class="hero-status-sep" aria-hidden="true"></span>
+      <span class="hero-status-item" data-i18n="hero.statusSince">2014 → 2026 · 十二年开源</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-main">
+        <div class="hero-intro">
+          <div class="hero-avatar">
+            <img src="assets/avatar-cartoon.png?v=9c298467" alt="耿航航 Devin Geng" width="400" height="400">
+          </div>
+          <div class="hero-intro-text">
+            <p class="hero-eyebrow reveal" data-i18n="hero.eyebrow">你好，我是</p>
+            <h1 class="hero-name reveal" data-i18n="hero.name">耿航航</h1>
+            <ul class="hero-tags reveal" id="heroTags"></ul>
+            <p class="hero-focus reveal" id="heroFocus"></p>
+          </div>
+        </div>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#incubation" data-i18n="hero.ctaWork">看看项目</a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact">联系我</a>
+        </div>
+
+        <ul class="hero-links reveal" id="heroLinks"></ul>
+      </div>
+
+      <div class="hero-aside reveal">
+        <div class="terminal" id="terminal">
+          <div class="terminal-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+            <span class="terminal-title">~/about</span>
+            <span class="terminal-badge" id="terminalBadge"></span>
+          </div>
+          <pre class="terminal-body"><code id="terminalBody"></code></pre>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== 关于 ========== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">01</span>
+      <div>
+        <h2 class="section-title" data-i18n="about.title">关于我</h2>
+        <p class="section-sub" data-i18n="about.subtitle">开源打底 · 出海破局 · AI 加速</p>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="prose reveal">
+        <p data-i18n="about.p1">
+          2014 年，我一头扎进 Ceph。那时国内几乎找不到一份像样的中文资料，只有源码、邮件列表和一台随时可能挂掉的测试机。
+          CRUSH 算法、RGW 对象网关、CephFS 元数据服务，一个坑都没绕过去。后来索性把踩过的坑写下来——写成书，写成文档，
+          也顺手把 Ceph 中国社区攒了起来：十余座城市的线下沙龙，国内第一批 Ceph 书籍和云存储国家标准。
+          再往后，我们把全球首个 Ceph 用户与开发者峰会搬到了中国——几百位海外开发者专程飞来，在此之前，
+          还没有哪个全球知名开源软件的首届峰会放在中国办过。回头看，那是我第一次明白开源这件事：你从它那儿拿走多少，就该往里放回多少。
+        </p>
+        <p data-i18n="about.p2">
+          现在在腾讯，给对外开源项目做治理与孵化指导。换个说法，是给项目做「架构 + 社区」的双重体检：
+          代码怎么长、社区怎么活、供应链怎么守。我更愿意把这件事理解成陪跑——让项目不只是能跑起来，还能跑得久一点。
+        </p>
+        <p data-i18n="about.p3">
+          除了给项目做体检，我还在折腾另一件事——BuilderX，一个全球 AI Builders 共创社区。
+          独立开发者、技术爱好者、产品经理、创业者聚在一起，把人和技术，接到真实的产业场景里。
+          在这里，想法会被认真对待，作品会被真实世界检验，每一位创造者彼此成就。
+          我们给它写了句口号：Where Ideas Become Real——让世界上每一个好想法，都不止于想法。
+        </p>
+        <p data-i18n="about.p4">
+          后来，这些事长出了海外的枝丫。10 月，BuilderX 作为核心社区伙伴，把 WorkBuddy 带进了东南亚——
+          马来西亚 DORMATHON 2026 黑客松，泰莱、博特拉、斯威本三所大学的会场，24 小时不熄灯，18 支队伍一路杀进全球总决赛。
+          同一个月，我们隔着 6000 公里，和俄罗斯楚瓦什国立师范大学的心理学教授连了一次线，
+          启动社区第一个国际科研项目：给大语言模型出一份「心理学试卷」，做一套 AI 心理状态识别的双语评测基准。
+          出海不是一句口号，它最后总会落到具体的人、具体的深夜里。
+        </p>
+        <p data-i18n="about.p5">
+          写代码之外，我的另一种「调试」是上路。旅行、露营、骑马，先后多次自驾青海大环线、新疆、内蒙，
+          也跑过越南、马来西亚、泰国、新加坡。经历过车没油的「油慌」，也见过草原和戈壁里极致的风光。
+          我很喜欢这种状态：计划永远赶不上变化，但只要踩下油门，路自己会长出来。
+          大概写代码也是这样——不知道下一行会不会报错，但总得先写下去。
+        </p>
+      </div>
+
+      <aside class="now-box reveal">
+        <h3 class="now-title"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="about.nowTitle">最近在做</span></h3>
+        <ul class="now-list" id="nowList"></ul>
+
+        <div class="identity-block" id="identityBlock"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 社区职务 ========== -->
+<section class="section" id="community">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">02</span>
+      <div>
+        <h2 class="section-title" data-i18n="community.title">社区与职务</h2>
+        <p class="section-sub" data-i18n="community.subtitle">在多个开源基金会与行业组织中承担的角色</p>
+      </div>
+    </div>
+
+    <div class="role-grid reveal" id="roleGrid"></div>
+  </div>
+</section>
+
+<!-- ========== 参与孵化指导的开源项目 ========== -->
+<section class="section" id="incubation">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">03</span>
+      <div>
+        <h2 class="section-title" data-i18n="incubation.title">参与孵化指导的开源项目</h2>
+        <p class="section-sub" data-i18n="incubation.subtitle">覆盖 AI 沙箱、操作系统、云原生底座、数据库、音视频与 Agent 记忆等方向</p>
+      </div>
+    </div>
+
+    <div class="project-grid reveal" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- ========== 技术栈 ========== -->
+<section class="section" id="stack">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">04</span>
+      <div>
+        <h2 class="section-title" data-i18n="stack.title">技术栈</h2>
+        <p class="section-sub" data-i18n="stack.subtitle">从公开仓库统计出的语言构成，以及日常关注的技术领域</p>
+      </div>
+    </div>
+
+    <div class="lang-block reveal">
+      <div class="lang-bar" id="langBar" role="img" data-i18n-attr="aria-label:stack.langLabel"></div>
+      <ul class="lang-legend" id="langLegend"></ul>
+    </div>
+
+    <div class="stack-grid reveal" id="stackGrid"></div>
+  </div>
+</section>
+
+<!-- ========== 著作与标准 ========== -->
+<section class="section" id="works">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">05</span>
+      <div>
+        <h2 class="section-title" data-i18n="works.title">著作与标准</h2>
+        <p class="section-sub" data-i18n="works.subtitle">图书、标准、论文，以及参与的科研项目</p>
+      </div>
+    </div>
+
+    <!-- 图书 -->
+    <h3 class="sub-head reveal" data-i18n="works.booksTitle">图书与专著</h3>
+    <div class="book-grid" id="bookGrid"></div>
+
+    <!-- 标准 -->
+    <h3 class="sub-head reveal" data-i18n="works.standardsTitle">标准与规范</h3>
+    <ul class="std-list" id="stdList"></ul>
+
+    <!-- 论文 -->
+    <h3 class="sub-head reveal" data-i18n="works.papersTitle">学术论文</h3>
+    <ul class="paper-list" id="paperList"></ul>
+
+    <!-- 科研项目 -->
+    <h3 class="sub-head reveal" data-i18n="works.projectsTitle">参与的科研项目</h3>
+    <ul class="research-list" id="researchList"></ul>
+  </div>
+</section>
+
+<!-- ========== 荣誉 ========== -->
+<section class="section" id="honors">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">06</span>
+      <div>
+        <h2 class="section-title" data-i18n="honors.title">荣誉</h2>
+        <p class="section-sub" data-i18n="honors.subtitle">腾讯集团奖项与开源行业荣誉</p>
+      </div>
+    </div>
+
+    <ul class="honor-list" id="honorList"></ul>
+  </div>
+</section>
+
+
+
+<!-- ========== 联系 ========== -->
+<section class="section section-contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-num">07</span>
+      <div>
+        <h2 class="section-title" data-i18n="contact.title">联系</h2>
+        <p class="section-sub" data-i18n="contact.subtitle">欢迎交流开源社区、数据库与存储技术</p>
+      </div>
+    </div>
+
+    <div class="contact-card reveal">
+      <p class="contact-lead" data-i18n="contact.lead">
+        有想法、有项目，或者只是想聊聊——直接写信给我，我会尽快回复。
+      </p>
+      <div class="contact-email">
+        <a href="mailto:hello@example.com" id="emailLink">hello@example.com</a>
+        <button class="copy-btn" id="copyEmail" data-i18n="contact.copy">复制</button>
+      </div>
+      <ul class="contact-links" id="contactLinks"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== 页脚 ========== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-copy"><span id="footerYear"></span> · <span data-i18n="footer.built">Built with plain HTML, CSS &amp; JavaScript</span></p>
+    <p class="footer-links">
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#top" data-i18n="footer.top">回到顶部</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ========== 命令面板 ========== -->
+<div class="palette-backdrop" id="paletteBackdrop" hidden></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+  <div class="palette-input-wrap">
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" class="palette-search-icon"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <input type="text" id="paletteInput" placeholder="搜索项目、跳转区块…" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:a11y.palettePlaceholder">
+    <kbd class="palette-esc">ESC</kbd>
+  </div>
+  <ul class="palette-list" id="paletteList" role="listbox"></ul>
+  <div class="palette-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="a11y.paletteMove">移动</span></span>
+    <span><kbd>↵</kbd> <span data-i18n="a11y.paletteEnter">选择</span></span>
+    <span><kbd>ESC</kbd> <span data-i18n="a11y.paletteClose">关闭</span></span>
+  </div>
+</div>
+
+<script src="assets/js/i18n.js?v=31e6bf78"></script>
+<script src="assets/js/data.js?v=b45ef6e4"></script>
+<script src="assets/js/repos.js?v=1eb26c25"></script>
+<script src="assets/js/main.js?v=c615c221"></script>
+</body>
+</html>
